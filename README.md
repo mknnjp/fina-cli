@@ -288,8 +288,8 @@ $ fina accounts list --format json
 
 | Status | Item |
 |---|---|
-| ✅ Done | Accounts list, transactions list / create / update |
-| 🚧 Next | `--format json` wiring, budgets commands |
+| ✅ Done | Accounts list, transactions list / create / update, `--format json` wiring |
+| 🚧 Next | Budgets commands |
 | 🔮 Later | Pagination, search filters, interactive setup (`fina init`) |
 
 ## 🤝 Contributing
