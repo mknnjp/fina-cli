@@ -42,7 +42,9 @@ public struct Pagination: Decodable {
         case totalPages = "total_pages"
     }
 
-    public init(total: Int? = nil, count: Int? = nil, perPage: Int? = nil, currentPage: Int? = nil, totalPages: Int? = nil) {
+    public init(
+        total: Int? = nil, count: Int? = nil, perPage: Int? = nil, currentPage: Int? = nil, totalPages: Int? = nil
+    ) {
         self.total = total
         self.count = count
         self.perPage = perPage
