@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Build, Test & Format
+    runs-on: ubuntu-latest
+    # Use the official full Swift image so the toolchain and its runtime
+    # libraries (e.g. libncurses) match the pinned .swift-version.
+    container:
+      image: swift:6.4.4
+    steps:
+      - name: Ensure git is available
+        run: command -v git >/dev/null || (apt-get update && apt-get install -y --no-install-recommends git)
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test
+
+      - name: Format lint
+        run: swift format lint --configuration .swift-format --recursive Sources Tests
