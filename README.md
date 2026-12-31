@@ -1,5 +1,7 @@
 # fina — Swift-Native CLI for Firefly III
 
+[![CI](https://github.com/mknnjp/fina-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/mknnjp/fina-cli/actions/workflows/ci.yml)
+
 A fast, type-safe command-line client for [Firefly III](https://www.firefly-iii.org/), built with Swift 6 and `swift-argument-parser`. Manage accounts and transactions without leaving your terminal. 🚀
 
 ## ✨ Features
@@ -12,14 +14,14 @@ A fast, type-safe command-line client for [Firefly III](https://www.firefly-iii.
 | ✏️ `transactions update` | Update a single-split transaction by ID |
 | ⚙️ Flexible config | JSON config file with environment-variable fallback |
 | 🔒 Secure by default | Config file permissions hardened to `0600` on load |
-| � Scriptable | `--format json` emits machine-readable output for piping into `jq` or scripts |
-| �🧪 Tested | Unit tests with fixture-backed networking mocks |
+| 📜 Scriptable | `--format json` emits machine-readable output for piping into `jq` or scripts |
+| 🧪 Tested | Unit tests with fixture-backed networking mocks |
 
 ## 📋 Requirements
 
 | Requirement | Version / Detail |
 |---|---|
-| 🍎 Swift | `6.3.3` (see `.swift-version`) |
+| 🍎 Swift | `6.4.4` (pinned in `.swift-version`) |
 | 📦 SwiftPM | Bundled with the Swift toolchain |
 | 🌐 Firefly III | Running instance with API access (`/api/v1`) |
 | 🔑 API token | Personal access token from Firefly III (`Profile` → `OAuth`) |
@@ -47,7 +49,7 @@ cp .build/release/fina /usr/local/bin/fina
 fina --help
 ```
 
-> 💡 Tip: during development, run directly with `swift run fina -- <args>`.
+> 💡 Tip: during development, run directly with `swift run fina <args>` (for example `swift run fina accounts list`).
 
 ## ⚙️ Configuration
 
@@ -96,6 +98,7 @@ export FINA_TOKEN="your-personal-access-token"
 
 ```bash
 fina --help
+fina --version
 fina accounts --help
 fina transactions --help
 ```
@@ -271,9 +274,10 @@ $ fina accounts list --format json
 | Task | Command |
 |---|---|
 | 🔨 Build | `swift build` |
-| ▶️ Run | `swift run fina -- accounts list` |
+| ▶️ Run | `swift run fina accounts list` |
 | ✅ Test | `swift test` |
-| 🧹 Format check | `swiftformat --lint .` (if installed) |
+| ✨ Format | `swift format format --in-place --recursive Sources Tests` |
+| 🧹 Format check | `swift format lint --configuration .swift-format --recursive Sources Tests` |
 
 ## ⚠️ Error handling
 

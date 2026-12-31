@@ -1,4 +1,4 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.4
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -23,7 +23,10 @@ let package = Package(
         ),
         .testTarget(
             name: "finaTests",
-            dependencies: ["FinaCore"]
+            dependencies: ["FinaCore"],
+            // Fixtures are loaded relative to #filePath in TestHelpers, so they
+            // stay on disk but are excluded from the target's resource handling.
+            exclude: ["Fixtures"]
         ),
     ],
     swiftLanguageModes: [.v6]
