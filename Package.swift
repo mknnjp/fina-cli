@@ -23,7 +23,10 @@ let package = Package(
         ),
         .testTarget(
             name: "finaTests",
-            dependencies: ["FinaCore"]
+            dependencies: ["FinaCore"],
+            // Fixtures are loaded relative to #filePath in TestHelpers, so they
+            // stay on disk but are excluded from the target's resource handling.
+            exclude: ["Fixtures"]
         ),
     ],
     swiftLanguageModes: [.v6]
